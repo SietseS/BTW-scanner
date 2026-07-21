@@ -1,0 +1,20 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import { AppProvider } from './state';
+import { applyTheme, getTheme } from './constants/themes';
+import './index.css';
+
+// Bewaard thema vóór de eerste render toepassen (voorkomt een kleurflits).
+applyTheme(getTheme());
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </BrowserRouter>
+  </React.StrictMode>
+);
